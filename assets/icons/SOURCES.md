@@ -17,3 +17,6 @@ The original SVG files are preserved without logo edits. Names and logos remain 
 | docker.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original.svg | 3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1 |
 | jenkins.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg | 917c7525a9d6c544f4b5d1d4318778e2dee5ef2d47be075ee494613cb10d2a4e |
 | nginx.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/nginx/nginx-original.svg | a28c7002fda6748bb018fa5f89ba3d38c622db720d65aa88668208a3cc839900 |
+| react.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg | 5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f |
+| ros.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/ros/ros-original.svg | 9b3fc6a21d87dfc3983444dadfba7b1dcae2dc892c8e95d8cca4421bcfeb8ba6 |
+| vue.svg | https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original.svg | 4cc1153600c0845c645ac6c718c11d516d6899079a0dc406e3d62f68b1d02c49 |

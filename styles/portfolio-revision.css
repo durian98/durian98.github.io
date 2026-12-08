@@ -1,0 +1,104 @@
+.project-system {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.project-system > p {
+  max-width: 66ch;
+  margin-block: 0 1rem;
+}
+
+.system-diagram {
+  margin: 1.25rem 0 0;
+  padding: clamp(.85rem, 2.3vw, 1.5rem);
+  border: 1px solid #b67e6145;
+  border-radius: 1rem;
+  background: #fffaf6;
+  color: #26201c;
+}
+
+.system-diagram figcaption {
+  margin-bottom: .9rem;
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.system-diagram ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10.6rem, 100%), 1fr));
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.system-diagram li {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: .35rem;
+  min-width: 0;
+}
+
+.system-diagram__node {
+  display: flex;
+  align-content: start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .3rem .4rem;
+  min-block-size: 5.2rem;
+  padding: .7rem;
+  border: 1px solid #e1c5b4;
+  border-radius: .6rem;
+  background: white;
+}
+
+.system-diagram__node img {
+  object-fit: contain;
+}
+
+.system-diagram__node > span {
+  flex-basis: 100%;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: #554941;
+  overflow-wrap: anywhere;
+}
+
+.system-diagram__transfer {
+  font-size: .82rem;
+  color: #78523f;
+  line-height: 1.35;
+  padding-inline: .65rem;
+}
+
+.transfer-arrow::before {
+  content: "→";
+}
+
+.system-note {
+  margin-block: .8rem 0;
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
+@media (min-width: 761px) {
+  .project-system .system-diagram ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .system-diagram li {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-width: 760px) {
+  .system-diagram ol {
+    grid-template-columns: 1fr;
+  }
+
+  .transfer-arrow::before {
+    content: "↓";
+  }
+}

@@ -10,14 +10,15 @@
 <meta property="og:description" content="조리 영상에서 로봇 학습용 동작 구간을 찾는 쿠킹테이블 프로젝트입니다.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=9544bf46" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=17e55d65" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
-<script src="media-playback.js?v=0217169f" defer></script>
-<link rel="stylesheet" href="site.css?v=1997b5c1">
+<script src="media-playback.js?v=9c5ceb8c" defer></script>
+<link rel="stylesheet" href="site.css?v=3e06c8ea">
+<link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -50,17 +51,18 @@
   <div>
     <dl class="project-facts">
   <div><dt>기간</dt><dd><time datetime="2026-10-06">2026.10.06</time>–<time datetime="2026-11-18">11.18</time></dd></div>
-  <div><dt>과제</dt><dd>조리 영상의 동작 구간 경계 검출 파이프라인 개발</dd></div>
+  <div><dt>팀 구성</dt><dd>앱·서버 개발, 모델 학습·서빙, 프레임 선별·평가 분담</dd></div>
   <div><dt>담당</dt><dd>프레임 선별 실험·정답 라벨 작성·경계 검출 평가</dd></div>
   <div><dt>담당 산출물</dt><dd>프레임 선별·경계 평가 코드<br>조리 단계 판독 지시문</dd></div>
 </dl>
   </div>
+<div class="project-system"><p>로보터블이 필요한 동작 구간 라벨을 수집하기 위해, 모델이 나눈 조리 단계를 앱에서 직접 확인하고 고칠 수 있게 연결했습니다.</p><figure class="system-diagram"><figcaption>올린 영상이 조리 단계가 되기까지</figcaption><ol><li><div class="system-diagram__node"><img src="assets/icons/react.svg" width="23" height="23" alt=""><strong>쿠킹테이블 앱</strong><span>React Native · 촬영 또는 업로드</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 원본 영상</span></li><li><div class="system-diagram__node"><img src="assets/icons/spring.svg" width="23" height="23" alt=""><strong>분석 요청 서버</strong><span>Spring Boot · 업로드와 상태 관리</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 구간별 판독 요청</span></li><li><div class="system-diagram__node"><strong>영상 판독</strong><span>영상 구간 분할 · RunPod의 Qwen3.5-27B</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 조리 단계·시각</span></li><li><div class="system-diagram__node"><strong>결과 확인</strong><span>완료 알림 · 타임라인 수정 · 레시피 카드</span></div></li></ol></figure></div>
 </section>
 <section class="content-section wrap" id="recipick">
   <div class="section-side"><h2 id="recipick-heading">영상에서 레시피 카드까지</h2></div>
   <div class="section-body">
     <p>조리 영상을 앱에서 촬영하거나 갤러리에서 올리면 ‘양파 볶기’, ‘소스 넣기’ 같은 단계가 영상 타임라인에 표시됩니다. 사용자는 단계를 눌러 그 장면으로 이동하고, 이름이나 시작 시간을 고치거나 잘못 나뉜 단계를 합칠 수 있습니다.</p>
-    <p>정리한 단계와 대표 사진은 레시피 카드로 저장합니다. 카드 외에도 블로그 글, SNS 카드, 세로 숏폼 영상으로 만들 수 있습니다. 사용자가 고친 단계는 검수 후보로 저장하고, 학습에 동의한 영상만 학습 데이터로 쓸 수 있게 했습니다.</p>
+    <p>정리한 단계와 대표 사진은 레시피 카드로 저장합니다. 카드 외에도 블로그 글, SNS 카드, 세로 숏폼 영상으로 만들 수 있습니다. 사용자가 고친 단계는 사람이 검수할 후보로 저장했습니다.</p>
     <div class="recipick-gallery" role="group" aria-labelledby="recipick-heading">
       <figure>
         <a class="phone-frame" href="assets/cookingtable-timeline.webp" aria-label="분석 결과와 단계별 타임라인 정지 화면 보기">
@@ -109,8 +111,25 @@
   </div>
 </section>
 </div>
+<section class="content-section wrap" id="analysis-wait">
+  <div class="section-side"><h2>긴 영상의 판독과 대기 줄이기</h2></div>
+  <div class="section-body">
+    <article class="reflection-entry"><h3>영상 구간을 동시에 판독</h3>
+      <p>긴 영상은 구간을 나눈 뒤에도 모델에 하나씩 보내고 있어 앞 구간이 끝날 때까지 다음 구간이 대기했습니다. 팀은 최대 네 구간을 동시에 요청하고 결과를 시각 순으로 합쳤습니다. 1초 단위 라벨 형식은 유지했습니다.</p>
+      <dl class="metric-pair recipick-results">
+        <div><dt>세로 영상 판독</dt><dd class="metric-number">42:40 → 29:24</dd></div>
+        <div><dt>가로 영상 판독</dt><dd class="metric-number">39:46 → 13:18</dd></div>
+      </dl>
+      <p class="system-note">운영 GPU에서 21분대 영상 2편을 순차·동시 방식으로 각 1회 비교했습니다. 가로 영상의 순차 측정은 다른 앱 요청과 겹쳤습니다.</p>
+    </article>
+    <article class="reflection-entry"><h3>완료 알림에서 곧바로 단계 확인</h3>
+      <p>업로드가 끝나면 앱 화면을 떠나도 서버가 분석을 이어갑니다. 알림을 누르면 단계 확인 화면으로 이동하고, 완료된 영상은 앱을 다시 켜지 않아도 최근 기록에 나타납니다.</p>
+      <p>다시 설계한다면 업로드 완료, 판독 시작, 결과 표시 시각을 처음부터 따로 기록해 어느 단계에서 사용자가 기다리는지 확인하겠습니다.</p>
+    </article>
+  </div>
+</section>
 <section class="content-section wrap" id="fine-tuning">
-  <div class="section-side"><h2>팀의 파인튜닝 실험과 앱 구현</h2></div>
+  <div class="section-side"><h2>조리 영상 모델 학습과 앱 검증</h2></div>
   <div class="section-body">
     <article class="reflection-entry">
       <h3>조리 장면 판독과 단계 이름 붙이기</h3>
