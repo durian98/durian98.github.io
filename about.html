@@ -10,14 +10,14 @@
 <meta property="og:description" content="개발자 박재현의 소통과 협업 방식, 프로젝트 경험, 기술과 이력.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=17e55d65" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=a224551d" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="media-playback.js?v=9c5ceb8c" defer></script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
-<link rel="stylesheet" href="site.css?v=3e06c8ea">
+<link rel="stylesheet" href="site.css?v=22ddf2ff">
 <link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
@@ -41,7 +41,7 @@
 <div class="petal-field green-hero-field" aria-hidden="true"></div>
 <div>
 <h1 class="about-lead">안녕하세요, 개발자 박재현입니다.</h1>
-<p>백엔드 개발자 박재현입니다. 맡은 기능이 화면과 서버에서 어떻게 이어지는지 먼저 살핍니다. 가볼래에서는 여행 추천부터 기록과 공유까지 REST API를 구현했고, 삐용에서는 로봇이 보낸 탐지를 관제 경보로 연결했습니다.</p>
+<p>가볼래에서는 여행 추천부터 기록과 공유까지 REST API를 만들었습니다. 삐용에서는 로봇이 보낸 화재 감지 신호를 서버에 저장하고 관제 화면에 알렸습니다.</p>
 <p>팀으로 일할 때는 진행 상황을 자주 공유합니다. 의견이 갈리면 각자가 중요하게 보는 점을 먼저 듣고, 남은 시간 안에 함께 해결할 문제를 정합니다.</p>
 </div>
 <figure class="about-portrait intro-portrait"><img src="assets/portrait.png" width="320" height="435" alt="박재현 취업사진"></figure>
@@ -49,14 +49,14 @@
 <section class="about-collaboration wrap" aria-labelledby="working-together">
 <h2 id="working-together">함께 일하는 방식</h2>
 <article class="collaboration-entry reveal">
-<h3>다시 나온 의견을 일정 안에서 검토</h3>
+<h3>이틀 동안 대안을 검토하고 여행 서비스 범위를 정했습니다</h3>
 <div><p class="collaboration-context">GABOLLE · 6명 팀의 팀장</p>
-<p>여행 서비스의 방향을 정한 뒤 회의에 참석하지 못했던 팀원이 주제를 다시 검토하자고 했습니다. 팀원들의 의견을 정리해 공유하고, 이틀 정도 대안을 검토할 시간을 뒀습니다. 팀은 기존 주제를 유지하면서 새 의견을 반영해 서비스의 범위를 다듬었습니다.</p></div>
+<p>복귀한 팀원이 이미 정해진 여행 서비스 주제를 다시 보자고 제안했습니다. 저는 이틀 동안 대안을 검토하되 주제를 바꿀 근거가 충분해야 한다고 정했습니다. 논의 끝에 여행 서비스는 유지하고, 새 의견을 반영해 만들 기능의 범위를 조정했습니다.</p></div>
 </article>
 <article class="collaboration-entry reveal">
-<h3>다음 사람이 바로 작업할 수 있게 전달</h3>
+<h3>화면 담당자에게 API와 확인할 조건을 같이 전달</h3>
 <div><p class="collaboration-context">가볼래 · 앱과 서버 사이의 식단 설정</p>
-<p>서버에 식단을 저장하는 기능은 있었지만 앱에서 나중에 바꾸는 경로가 없었습니다. 기존 API를 어떻게 쓸지, 식단을 바꿔도 다른 설정이 유지돼야 한다는 조건을 정리해 화면 담당자에게 전달했습니다.</p></div>
+<p>가볼래는 식단 설정을 서버에 저장했지만 앱에서 다시 바꿀 수 없었습니다. 화면 담당자에게 기존 API를 쓰는 방법과, 식단을 바꿔도 알레르기와 걷기 설정은 유지해야 한다는 조건을 함께 전달했습니다.</p></div>
 </article>
 <article class="collaboration-entry reveal">
 <h3>현장에서 받은 피드백 반영</h3>
@@ -70,16 +70,16 @@
 <h2 id="learning-method">학습과 검증</h2>
 <div>
 <article class="learning-example">
-<h3>통신 원리와 서버 보안 설정</h3>
-<p>백엔드와 인프라를 맡으며 OSI 계층과 소켓 통신, Nginx에서 요청이 분기되는 방식을 공부했습니다. BBIYONG에서는 EC2·Nginx·Docker Compose로 실행 환경을 구성하고, Jenkins로 파트별 검증과 배포를 연결했습니다. Nginx에는 동일 IP의 과도한 API 요청을 제한하도록 설정했습니다. 정상 요청은 통과하고, 한 IP에서 요청을 동시에 보냈을 때 일부가 제한되는지 응답과 로그로 확인했습니다.</p>
+<h3>서버 요청 제한을 응답과 로그로 확인</h3>
+<p>삐용의 서버를 구성하면서 Nginx가 요청을 어디로 전달하는지 공부했습니다. 한 IP에서 요청이 몰리면 일부를 제한하도록 설정하고, 정상 요청은 통과하는지 응답과 로그로 확인했습니다.</p>
 </article>
 <article class="learning-example">
 <h3>UI·UX의 화면 배치와 동선</h3>
 <p>화면 배치와 내비게이션 바 구성을 공부하며, 선택할 수 있는 기능이 바로 보이는지와 원하는 기능까지 몇 단계를 거치는지 살폈습니다. GABOLLE에서는 이 기준으로 여행 생성 절차를 간소화하고, 주요 기능을 두 단계 안에서 찾도록 화면 동선을 검토했습니다.</p>
 </article>
 <article class="learning-example">
-<h3>객체 탐지 평가와 로봇 적용</h3>
-<p>객체 탐지의 평가 지표와 후처리 방식을 익히며, 탐지 기준별 결과를 비교하는 Python 평가 도구를 만들었습니다. 신뢰도와 중복 박스 제거 기준을 바꾸면서 오탐·미탐과 추론 비용을 함께 살폈습니다. 모델을 ONNX·TensorRT로 변환해 Jetson에서 실행하고, 실제 로봇을 움직이며 탐지 기준과 재포착 방식을 조정했습니다.</p>
+<h3>로봇을 움직이며 화재 탐지 기준 조정</h3>
+<p>불을 놓치는 경우와 불이 아닌데 경보를 띄우는 경우를 비교하는 Python 도구를 만들었습니다. 팀과 모델을 Jetson에 올려 로봇을 움직이며 시험했고, 회전 중 열원을 놓쳤을 때 다시 찾는 방식을 조정했습니다.</p>
 </article>
 </div>
 </section>
