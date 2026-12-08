@@ -114,8 +114,8 @@
 <section class="content-section wrap" id="analysis-wait">
   <div class="section-side"><h2>영상 분석을 앞당기고 결과는 알림으로</h2></div>
   <div class="section-body">
-    <article class="reflection-entry"><h3>긴 영상은 최대 네 구간씩 한꺼번에 분석</h3>
-      <p>서버는 긴 영상에서 뽑은 사진을 구간별로 묶어 AI에 보냅니다. 처음에는 앞부분 분석이 끝나야 다음 부분을 보냈습니다. 쿠킹테이블 개발팀은 최대 네 구간을 한꺼번에 보낸 뒤, 각 구간의 분석 결과를 영상 순서대로 합치도록 바꿨습니다.</p>
+    <article class="reflection-entry"><h3>영상 구간을 병렬 처리해 분석 시간 단축</h3>
+      <p>서버는 긴 영상에서 뽑은 사진을 구간별로 묶어 AI에 보냅니다. 처음에는 앞 구간의 답을 다음 구간의 참고 자료로 써서 한 번에 한 구간만 분석했습니다. 쿠킹테이블 개발팀은 각 구간을 독립적으로 읽게 바꿔 최대 네 구간을 동시에 분석하고, 결과를 영상 순서대로 합쳤습니다.</p>
       <dl class="metric-pair recipick-results">
         <div><dt>세로 영상 분석 시간 · 분:초</dt><dd class="metric-number">42:40 → 29:24</dd></div>
         <div><dt>가로 영상 분석 시간 · 분:초</dt><dd class="metric-number">39:46 → 13:18</dd></div>
