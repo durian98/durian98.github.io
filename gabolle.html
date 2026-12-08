@@ -10,13 +10,13 @@
 <meta property="og:description" content="인증부터 여행과 추천 작업, 기록·공유까지 REST API 전반을 구현한 여행 서비스 GABOLLE.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=a224551d" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=587df8ac" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
-<link rel="stylesheet" href="site.css?v=22ddf2ff">
+<link rel="stylesheet" href="site.css?v=fcfeb5b6">
 <link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
@@ -109,14 +109,6 @@
 </table>
 </div>
 <article class="feature-entry">
-<div class="entry-number">01</div>
-<h3>로그아웃을 즉시 반영하는 인증 구조</h3>
-<p>로그아웃한 뒤에는 토큰이 아직 유효해도 요청을 막도록 서버에서 세션을 확인했습니다. 이미 사용한 갱신 토큰을 다시 보내도 차단합니다. 토큰은 웹에서 HttpOnly 쿠키로, 모바일에서 JSON으로 전달했습니다.</p>
-<div class="tech-line">Spring Security · JWT · 서버 세션</div>
-</article>
-
-<article class="feature-entry">
-<div class="entry-number">02</div>
 <h3>기록 처리와 파일 저장 방식을 분리</h3>
 <p>여행 기록, 피드·팔로우, 동행 초대와 공유 API를 만들었습니다. 글과 여행 정보는 DB에 저장하고, 사진과 영상은 따로 저장했습니다. 로컬 디스크를 S3로 바꿔도 글을 저장하는 코드를 고치지 않도록 파일 저장 기능을 분리했습니다.</p>
 <div class="tech-line">StoragePort · Local / S3</div>
