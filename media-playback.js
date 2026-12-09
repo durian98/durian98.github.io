@@ -3,8 +3,8 @@
   const videos=[...document.querySelectorAll('.liquid-video,.demo-video')];
   if(!videos.length)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),saveData=navigator.connection?.saveData===true;
-  const visible=new WeakMap(),intent=new WeakMap();
-  const allowed=v=>!document.hidden&&(intent.get(v)??(!reduced.matches&&!saveData));
+  const visible=new WeakMap();
+  const allowed=v=>!document.hidden&&(v.hasAttribute('data-autoplay-demo')||(!reduced.matches&&!saveData));
   function prepare(v){
     if(v.dataset.prepared)return;
     const source=[...v.querySelectorAll('source[data-src]')].find(s=>!s.media||matchMedia(s.media).matches);
@@ -25,17 +25,7 @@
     v.muted=true;
     observer.observe(v);
     warm.observe(v);
-    const control=v.closest('figure')?.querySelector('[data-demo-control]');
     v.addEventListener('playing',()=>{v.dataset.motion='playing';});
-    if(!control)return;
-    control.hidden=false;
-    const sync=()=>{control.textContent=v.paused?'시연 재생':'시연 일시정지';};
-    v.addEventListener('play',sync);
-    v.addEventListener('pause',sync);
-    control.addEventListener('click',()=>{
-      if(v.paused){intent.set(v,true);play(v);}
-      else {intent.set(v,false);v.pause();}
-    });
   });
   document.addEventListener('visibilitychange',()=>videos.forEach(update));
   reduced.addEventListener('change',()=>videos.forEach(update));addEventListener('pageshow',()=>videos.forEach(update));
