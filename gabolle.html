@@ -121,7 +121,7 @@
 <h2>추천 요청은 바로 접수하고 계산은 비동기로 처리</h2>
 </div>
 <div class="section-body reveal">
-<p>추천을 누른 뒤 계산이 끝날 때까지 기다리면 요청이 들어갔는지 알기 어렵습니다. 서버는 조건을 저장한 뒤 <strong>접수 응답(HTTP 202)과 작업 번호</strong>를 먼저 보내고, 계산은 별도 실행기로 넘깁니다. 앱은 서버가 보내는 진행 상태(SSE)를 보여주고 완료되면 같은 번호로 일정을 가져옵니다. 같은 요청을 다시 보내도 여행은 두 번 만들어지지 않습니다.</p>
+<p>추천을 누른 뒤 계산이 끝날 때까지 기다리면 요청이 들어갔는지 알기 어렵습니다. 서버는 조건을 저장한 뒤 접수 응답(HTTP 202)과 작업 번호를 먼저 보내고, <strong>일정 계산은 별도 실행기</strong>로 넘깁니다. 앱은 서버가 보내는 진행 상태(SSE)를 보여주고 완료되면 같은 번호로 일정을 가져옵니다. 같은 요청을 다시 보내도 여행은 두 번 만들어지지 않습니다.</p>
 <div class="stage-tabs" role="group" aria-label="추천 작업 단계">
 <button class="stage-button" aria-pressed="true" aria-controls="stage-detail">
 <span>01</span>접수</button>
