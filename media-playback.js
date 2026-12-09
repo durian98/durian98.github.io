@@ -3,20 +3,40 @@
   const videos=[...document.querySelectorAll('.liquid-video,.demo-video')];
   if(!videos.length)return;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),saveData=navigator.connection?.saveData===true;
-  const visible=new WeakMap(),allowed=()=>!document.hidden&&!reduced.matches&&!saveData;
+  const visible=new WeakMap(),intent=new WeakMap();
+  const allowed=v=>!document.hidden&&(intent.get(v)??(!reduced.matches&&!saveData));
   function prepare(v){
     if(v.dataset.prepared)return;
     const source=[...v.querySelectorAll('source[data-src]')].find(s=>!s.media||matchMedia(s.media).matches);
     if(source){v.dataset.prepared='true';v.preload='auto';v.src=source.dataset.src;v.load();}
   }
+  function play(v){
+    prepare(v);
+    if(!v.paused)return;
+    v.play().catch(()=>{if(v.paused)v.dataset.motion='poster';});
+  }
   function update(v){
-    if(!allowed()||!visible.get(v)){v.pause();v.dataset.motion='paused';return;}
-    prepare(v);if(!v.paused)return;
-    v.play().then(()=>{v.dataset.motion='playing';}).catch(()=>{v.dataset.motion='poster';});
+    if(!allowed(v)||!visible.get(v)){v.pause();v.dataset.motion='paused';return;}
+    play(v);
   }
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{visible.set(e.target,e.isIntersecting);update(e.target);}),{threshold:.01});
-  const warm=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&allowed()){prepare(e.target);warm.unobserve(e.target);}}),{rootMargin:'160px'});
-  videos.forEach(v=>{v.muted=true;observer.observe(v);warm.observe(v);});
+  const warm=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting&&allowed(e.target)){prepare(e.target);warm.unobserve(e.target);}}),{rootMargin:'160px'});
+  videos.forEach(v=>{
+    v.muted=true;
+    observer.observe(v);
+    warm.observe(v);
+    const control=v.closest('figure')?.querySelector('[data-demo-control]');
+    v.addEventListener('playing',()=>{v.dataset.motion='playing';});
+    if(!control)return;
+    control.hidden=false;
+    const sync=()=>{control.textContent=v.paused?'시연 재생':'시연 일시정지';};
+    v.addEventListener('play',sync);
+    v.addEventListener('pause',sync);
+    control.addEventListener('click',()=>{
+      if(v.paused){intent.set(v,true);play(v);}
+      else {intent.set(v,false);v.pause();}
+    });
+  });
   document.addEventListener('visibilitychange',()=>videos.forEach(update));
   reduced.addEventListener('change',()=>videos.forEach(update));addEventListener('pageshow',()=>videos.forEach(update));
 
@@ -44,9 +64,9 @@
   const linear=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4);};
   let frame=0,timer=0,last=-Infinity;
   function stop(){if(frame)aiVideo.cancelVideoFrameCallback?.(frame);clearTimeout(timer);frame=0;timer=0;}
-  function next(){if(aiVideo.paused||!visible.get(aiVideo)||!allowed())return;if('requestVideoFrameCallback'in aiVideo)frame=aiVideo.requestVideoFrameCallback(contrast);else timer=setTimeout(()=>contrast(performance.now()),350);}
+  function next(){if(aiVideo.paused||!visible.get(aiVideo)||!allowed(aiVideo))return;if('requestVideoFrameCallback'in aiVideo)frame=aiVideo.requestVideoFrameCallback(contrast);else timer=setTimeout(()=>contrast(performance.now()),350);}
   function contrast(now){
-    frame=0;timer=0;if(aiVideo.paused||!visible.get(aiVideo)||!allowed())return;
+    frame=0;timer=0;if(aiVideo.paused||!visible.get(aiVideo)||!allowed(aiVideo))return;
     if(now-last>=350&&aiVideo.readyState>=2&&samples.length&&videoRect){
       last=now;const scale=Math.max(videoRect.width/aiVideo.videoWidth,videoRect.height/aiVideo.videoHeight),sw=videoRect.width/scale,sh=videoRect.height/scale;
       try{

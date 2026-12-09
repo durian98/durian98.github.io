@@ -126,3 +126,20 @@
 .about-history-group + .about-history-group {
   margin-block-start: clamp(28px, 4vw, 46px);
 }
+
+.demo-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 14px;
+  background: #fff;
+}
+
+.demo-actions button[hidden] {
+  display: none;
+}
+
+.demo-actions button {
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
