@@ -122,3 +122,7 @@
     content: "↓";
   }
 }
+
+.about-history-group + .about-history-group {
+  margin-block-start: clamp(28px, 4vw, 46px);
+}
