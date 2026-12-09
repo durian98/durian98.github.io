@@ -10,13 +10,13 @@
 <meta property="og:description" content="인증부터 여행과 추천 작업, 기록·공유까지 REST API 전반을 구현한 여행 서비스 GABOLLE.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=2e2d01b7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=788901e9" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
-<link rel="stylesheet" href="site.css?v=97450de1">
+<link rel="stylesheet" href="site.css?v=628406b7">
 <link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
@@ -63,7 +63,7 @@
 <a class="text-link" href="https://youtu.be/4VxillngQsY" target="_blank" rel="noopener noreferrer">영상 포트폴리오 <span aria-hidden="true">↗</span></a>
 </div>
 </div>
-<div class="project-system"><figure class="system-diagram"><figcaption>추천 요청이 일정으로 돌아오기까지</figcaption><ol><li><div class="system-diagram__node"><img src="assets/icons/react.svg" width="23" height="23" alt=""><strong>앱·웹</strong><span>여행 조건 입력</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 여행 조건</span></li><li><div class="system-diagram__node"><img src="assets/icons/spring.svg" width="23" height="23" alt=""><strong>요청 접수</strong><span>Spring Boot · 작업 ID 발급</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 추천 작업</span></li><li><div class="system-diagram__node"><img src="assets/icons/postgresql.svg" width="23" height="23" alt=""><strong>일정 계산·저장</strong><span>추천 실행기 · PostgreSQL</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 작업 상태·일정</span></li><li><div class="system-diagram__node"><strong>앱의 결과 화면</strong><span>SSE로 상태 확인 · 완성 일정 조회</span></div></li></ol></figure></div>
+<div class="project-system"><figure class="architecture-figure"><figcaption>가볼래 시스템 구성도</figcaption><picture class="architecture-scroll"><source media="(max-width: 760px)" srcset="assets/architecture-gabolle-mobile.svg" width="360" height="369"><img src="assets/architecture-gabolle.svg" width="740" height="305" alt="앱은 Spring Boot에 추천을 요청하고 작업 번호와 상태를 받습니다. 추천 실행기는 계산한 일정을 PostgreSQL에 저장합니다." loading="lazy"></picture></figure></div>
 </section>
 <section class="project-demo wrap reveal media-feature route-demo">
 <div class="media-copy"><h2>추천 일정을<br>지도에서 한눈에</h2><p>장소와 경로 조회 API를 구현하고 외부 경로 서비스와 연동했습니다.</p></div>

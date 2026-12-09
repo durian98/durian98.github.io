@@ -10,14 +10,14 @@
 <meta property="og:description" content="BBIYONG, GABOLLE, Arctic의 개발 경험과 조리 영상의 동작 구간 경계 검출 파이프라인 개발을 소개합니다.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=2e2d01b7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=788901e9" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
 <script src="media-playback.js?v=9c5ceb8c" defer></script>
-<link rel="stylesheet" href="site.css?v=97450de1">
+<link rel="stylesheet" href="site.css?v=628406b7">
 <link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
@@ -85,7 +85,7 @@
 </article>
 <article class="work-feature research reveal" id="vlm">
 <div class="work-copy">
-<span class="work-number">03 · 기업 연계 프로젝트</span>
+<span class="work-number">03 · 기업 연계 프로젝트 · 자율 프로젝트 우수상</span>
 <h2><a href="vlm.html">쿠킹테이블</a></h2>
 <p class="project-period"><time datetime="2026-10-06">2026.10.06</time>–<time datetime="2026-11-18">2026.11.18</time></p>
 <p class="work-subtitle">조리 영상에서 로봇 학습용 동작 구간을 찾는 프로젝트</p>
@@ -107,7 +107,7 @@
 <span>팀장</span>
 <span>1학기 프로젝트 우수상</span>
 </div>
-<figure class="system-diagram"><figcaption>웹 요청과 AI 기능을 나눈 구조</figcaption><ol><li><div class="system-diagram__node"><img src="assets/icons/vue.svg" width="23" height="23" alt=""><strong>웹 화면</strong><span>Vue · 창작 요청</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 창작 요청</span></li><li><div class="system-diagram__node"><img src="assets/icons/django.svg" width="23" height="23" alt=""><strong>서비스 API</strong><span>Django · 도서·사용자 데이터</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 내부 HTTP 요청</span></li><li><div class="system-diagram__node"><img src="assets/icons/fastapi.svg" width="23" height="23" alt=""><strong>AI 서버</strong><span>FastAPI · OpenAI 연동</span></div></li></ol></figure></article>
+<figure class="architecture-figure"><figcaption>Arctic 시스템 구성도</figcaption><picture class="architecture-scroll"><source media="(max-width: 760px)" srcset="assets/architecture-arctic-mobile.svg" width="360" height="369"><img src="assets/architecture-arctic.svg" width="740" height="305" alt="Vue의 요청을 Django가 받고 SQLite에서 기록을 읽습니다. 창작 요청은 내부 HTTP로 FastAPI에 넘기고 AI 결과를 받아 화면에 돌려줍니다." loading="lazy"></picture></figure></article>
 <article class="minor-project reveal">
 
 

@@ -10,14 +10,14 @@
 <meta property="og:description" content="로봇 화재 탐지 평가, 사건·알림 백엔드와 CI/CD를 개발한 BBIYONG 프로젝트.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=2e2d01b7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=788901e9" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
 <script src="media-playback.js?v=9c5ceb8c" defer></script>
-<link rel="stylesheet" href="site.css?v=97450de1">
+<link rel="stylesheet" href="site.css?v=628406b7">
 <link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
@@ -60,7 +60,7 @@
 <a class="text-link" href="https://github.com/durian98/BBIYONG" target="_blank" rel="noopener noreferrer">소스 코드와 시연 <span aria-hidden="true">↗</span>
 </a>
 </div>
-<div class="project-system"><p>현장에서 탐지할 수 있도록 Jetson에서 모델을 실행하고, 관제에서 사건을 관리할 수 있도록 Spring Boot로 경보를 받아 처리했습니다.</p><figure class="system-diagram"><figcaption>화재 탐지에서 관제 경보까지</figcaption><ol><li><div class="system-diagram__node"><img src="assets/icons/ros.svg" width="23" height="23" alt=""><strong>순찰 로봇</strong><span>카메라·열원 센서 · ROS 2</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 영상·센서 입력</span></li><li><div class="system-diagram__node"><img src="assets/icons/python.svg" width="23" height="23" alt=""><strong>로봇에서 탐지</strong><span>Jetson · YOLO · TensorRT</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 탐지 이벤트</span></li><li><div class="system-diagram__node"><img src="assets/icons/spring.svg" width="23" height="23" alt=""><img src="assets/icons/mysql.svg" width="23" height="23" alt=""><strong>사건 처리</strong><span>Spring Boot · MySQL</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 사건·알림</span></li><li><div class="system-diagram__node"><strong>관제 화면</strong><span>위치·영상 확인, 외부 알림 발송</span></div></li></ol></figure></div>
+<div class="project-system"><p>현장에서 탐지할 수 있도록 Jetson에서 모델을 실행하고, 관제에서 사건을 관리할 수 있도록 Spring Boot로 경보를 받아 처리했습니다.</p><figure class="architecture-figure"><figcaption>삐용 시스템 구성도</figcaption><picture class="architecture-scroll"><source media="(max-width: 760px)" srcset="assets/architecture-bbiyong-mobile.svg" width="360" height="369"><img src="assets/architecture-bbiyong.svg" width="740" height="305" alt="순찰 로봇이 서버로 탐지 이벤트를 보내면 사건 번호를 돌려받습니다. 서버는 MySQL에 저장하고 웹 관제에 경보를 전달합니다." loading="lazy"></picture></figure></div>
 </section>
 <section class="project-demo wrap reveal media-feature">
 <div class="media-copy"><h2>관제 화면에서 경보 위치를 확인</h2><p>로봇이 순찰할 공간의 지도를 만듭니다. 경보가 울리면 관제 화면에 불이 감지된 위치와 현장 영상이 표시됩니다.</p></div>

@@ -10,14 +10,14 @@
 <meta property="og:description" content="조리 영상에서 로봇 학습용 동작 구간을 찾는 쿠킹테이블 프로젝트입니다.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://durian98.github.io/assets/portrait.webp">
-<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=2e2d01b7" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Pretendard-Regular.woff2?v=788901e9" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="app.js?v=87512a7f" defer>
 </script>
 <script src="portfolio-v6.js?v=b88d1683" defer></script>
 <script src="page-navigation.js?v=abc9b69f" defer></script>
 <script src="media-playback.js?v=9c5ceb8c" defer></script>
-<link rel="stylesheet" href="site.css?v=97450de1">
+<link rel="stylesheet" href="site.css?v=628406b7">
 <link rel="stylesheet" href="styles/portfolio-revision.css">
 </head>
 <body>
@@ -54,9 +54,10 @@
   <div><dt>팀 구성</dt><dd>앱·서버 개발, 모델 학습·서빙, 프레임 선별·평가 분담</dd></div>
   <div><dt>담당</dt><dd>프레임 선별 실험·정답 라벨 작성·경계 검출 평가</dd></div>
   <div><dt>담당 산출물</dt><dd>프레임 선별·경계 평가 코드<br>조리 단계 판독 지시문</dd></div>
+  <div class="project-facts-extra"><dt>수상</dt><dd>자율 프로젝트 우수상 (2026.11.18)</dd></div>
 </dl>
   </div>
-<div class="project-system"><figure class="system-diagram"><figcaption>올린 영상이 조리 단계가 되기까지</figcaption><ol><li><div class="system-diagram__node"><img src="assets/icons/react.svg" width="23" height="23" alt=""><strong>쿠킹테이블 앱</strong><span>React Native · 촬영 또는 업로드</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 원본 영상</span></li><li><div class="system-diagram__node"><img src="assets/icons/spring.svg" width="23" height="23" alt=""><strong>분석 요청 서버</strong><span>Spring Boot · 업로드와 상태 관리</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 구간별 판독 요청</span></li><li><div class="system-diagram__node"><strong>영상 판독</strong><span>영상 구간 분할 · RunPod의 Qwen3.5-27B</span></div><span class="system-diagram__transfer"> <span class="transfer-arrow" aria-hidden="true"></span> 조리 단계·시각</span></li><li><div class="system-diagram__node"><strong>결과 확인</strong><span>완료 알림 · 타임라인 수정 · 레시피 카드</span></div></li></ol></figure></div>
+<div class="project-system"><figure class="architecture-figure"><figcaption>쿠킹테이블 시스템 구성도</figcaption><picture class="architecture-scroll"><source media="(max-width: 760px)" srcset="assets/architecture-cookingtable-mobile.svg" width="360" height="369"><img src="assets/architecture-cookingtable.svg" width="740" height="305" alt="앱이 서버에 영상을 올리면 서버가 사진 묶음을 모델에 보내 판독합니다. 작업과 결과를 DB에 저장한 뒤 앱에 완료 알림과 결과를 전달합니다." loading="lazy"></picture></figure></div>
 </section>
 <section class="content-section wrap" id="recipick">
   <div class="section-side"><h2 id="recipick-heading">영상에서 레시피 카드까지</h2></div>
